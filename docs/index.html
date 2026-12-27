@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f9ff">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' wss://0.peerjs.com https://0.peerjs.com; img-src 'self' data: blob:; media-src 'self' blob:; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self'">
+<title>Dropway • Share files and text</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap row">
+  <h1><img src="mark.svg" alt="" width="40" height="40">Dropway</h1>
+  <div class="row top-tools">
+    <button id="help"><i data-i="CircleHelp"></i>How it works</button>
+    <span class="divider"></span>
+    <div class="row device"><i id="device-icon" data-i="Monitor"></i><span id="device"></span><span id="presence" role="status" aria-label="Connecting"></span></div>
+  </div>
+</div></header>
+<main class="wrap">
+<noscript>Enable JavaScript to connect your devices.</noscript>
+<section class="hero">
+  <div class="identity">
+    <h2>Your device code</h2>
+    <div class="row number"><strong id="code" aria-live="polite">··· ···</strong><button id="copy" aria-label="Copy code" title="Copy code" disabled><i data-i="Copy"></i></button></div>
+    <button id="qr" class="secondary" disabled><i data-i="QrCode"></i>Show QR code</button>
+  </div>
+  <div id="pair">
+    <form id="join">
+      <h2>Connect a device</h2>
+      <label for="target">Enter the code from your other device.</label>
+      <div class="row"><input id="target" type="text" autocomplete="off" inputmode="numeric" placeholder="000 000" maxlength="9" required>
+      <button class="primary" id="connect">Connect<i data-i="ArrowRight"></i></button></div>
+    </form>
+    <div id="session" hidden><h2 id="session-title"></h2><p id="detail" role="status"></p><button id="leave" class="secondary"></button></div>
+  </div>
+</section>
+<div class="columns">
+  <section class="card" id="send">
+    <div class="row bar"><h2>Send</h2>
+      <div class="tabs row"><button id="files" aria-pressed="true"><i data-i="Files"></i>Files</button><button id="text" aria-pressed="false"><i data-i="Type"></i>Text</button></div>
+    </div>
+    <input type="file" multiple id="picker" hidden>
+    <div id="drop">
+      <img src="folder.svg" alt="" width="136" height="100">
+      <h3 id="drop-title">Drag &amp; drop files here</h3>
+      <p id="hint">or select from your device</p>
+      <button id="choose" class="primary"><i data-i="Plus"></i>Choose files</button>
+    </div>
+    <form id="message" hidden>
+      <textarea aria-label="Text to send" placeholder="Type or paste your text here…" maxlength="250000" required></textarea>
+      <div class="row"><span id="length">0 characters</span><button class="primary"><i data-i="Send"></i>Send text</button></div>
+    </form>
+  </section>
+  <section class="card" id="transfers">
+    <div class="row bar"><h2>Transfers</h2><div class="filter"><select aria-label="Filter transfers" id="filter"><option>All</option><option>Received</option><option>Sent</option></select><i data-i="ChevronDown"></i></div></div>
+    <div id="empty">
+      <svg width="88" height="69" viewBox="0 0 88 69" fill="none" aria-hidden="true">
+        <path d="M17 41L27 22Q28 19 32 19H56Q60 19 61 22L71 41V54Q71 60 65 60H23Q17 60 17 54Z" fill="#f3f7fc" stroke="#b8c7dc" stroke-width="2.6"/>
+        <path d="M17 41H34Q36 49 44 49Q52 49 54 41H71V55Q71 60 65 60H23Q17 60 17 55Z" fill="#dce6f4" stroke="#b8c7dc" stroke-width="2.6"/>
+        <path d="M44 10V3M31 12L27 6M57 12L61 6" stroke="#b8c7dc" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>
+      <h3>No transfers yet</h3><p>Sent and received items will appear here.</p>
+    </div>
+    <div id="list" hidden aria-label="Transfer history"></div>
+    <div id="storage" class="row"><span class="row"><i data-i="FolderOpen"></i><span id="destination">Auto-save files</span></span><button id="folder">Choose folder<i data-i="ChevronRight"></i></button></div>
+  </section>
+</div>
+<footer><i data-i="ShieldCheck"></i>Encrypted transfers<span>•</span>No cloud storage</footer>
+</main>
+<dialog><div class="row bar"><h2 id="dialog-title"></h2><button aria-label="Close" id="close"><i data-i="X"></i></button></div><div id="body"></div><div class="row" id="actions"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="250" viewBox="0 0 1080 250" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="cloud" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f7fbff" stop-opacity=".24"/></linearGradient>
+ <linearGradient id="top" x1=".08" y1=".38" x2=".9" y2=".6"><stop stop-color="#368cff"/><stop offset=".48" stop-color="#629fff"/><stop offset="1" stop-color="#98cfff"/></linearGradient>
+ <linearGradient id="side" x1="1" y1="0" x2=".1" y2=".85"><stop stop-color="#72bdff"/><stop offset=".44" stop-color="#337dff"/><stop offset="1" stop-color="#1451e7"/></linearGradient>
+ <linearGradient id="inside" x2=".8" y2=".2"><stop stop-color="#1a43cb"/><stop offset="1" stop-color="#388cff"/></linearGradient>
+ <path id="spark" d="M0 -10 Q1 -1 9 0Q1 1 0 10Q-1 1 -9 0Q-1 -1 0 -10"/>
+ <path id="puff" d="M0 50Q0 37 19 35C21 17 39 12 51 20C61 -9 108 -8 112 28Q137 25 144 50Z"/>
+ <filter id="blur" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<g fill="url(#cloud)">
+ <use xlink:href="#puff" transform="translate(260 33) scale(.64)" opacity=".69"/>
+ <use xlink:href="#puff" transform="translate(571 107) scale(.61)" opacity=".67"/>
+ <use xlink:href="#puff" transform="translate(965 5) scale(1.32)" opacity=".48"/>
+ <path d="M-5 219Q18 194 48 209Q94 165 152 221Q184 209 208 238Q237 210 272 232C285 193 336 183 365 210Q405 202 420 249H-5Z" opacity=".59"/>
+ <path d="M281 250Q317 225 351 242Q378 206 423 226C436 197 483 193 501 221Q530 211 554 236C576 200 600 210 611 212C637 159 694 162 715 204Q747 188 768 229L800 250Z" opacity=".68"/>
+ <path d="M880 251C902 218 939 212 960 225C978 192 1023 193 1032 201Q1047 172 1080 176V251Z"/>
+</g>
+<g fill="#fff"><use xlink:href="#spark" x="374" y="96"/><use xlink:href="#spark" x="576" y="49"/><use xlink:href="#spark" x="249" y="189"/><circle cx="426" cy="38" r="3"/><circle cx="525" cy="191" r="3.5"/></g>
+<g fill="#78b0ff"><use xlink:href="#spark" transform="translate(609 166) scale(.8)"/><use xlink:href="#spark" transform="translate(337 117) scale(.65)"/><circle cx="562" cy="176" r="2.5"/><circle cx="303" cy="83" r="2"/></g>
+<path d="M223 252C225 197 366 201 371 156C376 114 313 145 346 176C374 202 431 165 451 131" stroke="#548ffc" stroke-linecap="round" fill="none" stroke-width="2.5" stroke-dasharray="6 8"/>
+<ellipse cx="479" cy="198" rx="62" ry="6" fill="#4383ee" opacity=".24" filter="url(#blur)"/>
+<g stroke-linejoin="round" stroke-width="3">
+ <path d="M399 94L553 47 462 160 447 115Z" stroke="url(#inside)" fill="url(#inside)"/>
+ <path d="M462 160L469 127 500 141Z" fill="#123bbd" stroke="#123bbd"/>
+ <path d="M399 94L553 47 447 115Z" fill="url(#top)" stroke="url(#top)"/>
+ <path d="M469 126L553 47 522 166Z" fill="url(#side)" stroke="url(#side)"/>
+ <path d="M447 115L553 47 469 126 462 160Z" fill="url(#inside)" stroke="url(#inside)"/>
+</g>
+<path d="M399 93L553 46 447 114" fill="none" stroke="#c0e2ff" stroke-width="1.5"/><path d="M469 126L553 47 522 166" stroke="#93cbff" stroke-width="1.5" fill="none"/>
+</svg>
