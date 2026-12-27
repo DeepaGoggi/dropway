@@ -1,5 +1,5 @@
 import QRCode from 'qrcode'
-import {createElement, CircleHelp, Monitor, Smartphone, QrCode, Copy, ArrowRight, Files, Type, Plus, Send, ChevronDown, ChevronRight, FolderOpen, ShieldCheck, X, Download, File, FileText, RotateCcw, Share2, Eye} from 'lucide'
+import {createElement, CircleHelp, Monitor, Smartphone, QrCode, Copy, ArrowRight, Files, Type, Plus, Send, ChevronDown, ChevronRight, FolderOpen, ShieldCheck, X, Download, File, FileText, RotateCcw, Images, Film, Eye} from 'lucide'
 import {createLink} from './link'
 import {transfers} from './transfers'
 
@@ -15,12 +15,14 @@ const device = /iPhone/.test(ua) ? 'iPhone' : /Android/.test(ua) ? 'Android' :
   /iPad/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints>1) ? 'iPad' :
   /Windows/.test(ua) ? 'Windows PC' : /Mac/.test(ua) ? 'Mac' : /Linux/.test(ua) ? 'Linux PC' : 'This device'
 const mobile = ['iPhone','iPad','Android'].includes(device)
+const offerGallery = mobile || matchMedia('(pointer: coarse)').matches
 $('#device').textContent = device
 const icons = {CircleHelp,Monitor:mobile?Smartphone:Monitor,QrCode,Copy,ArrowRight,Files,Type,Plus,Send,ChevronDown,ChevronRight,FolderOpen,ShieldCheck,X}
 document.querySelectorAll('[data-i]').forEach(i => i.replaceWith(createElement(icons[i.dataset.i])))
-if (mobile) {
+if (offerGallery) {
   $('#drop-title').textContent = 'Share files'
-  $('#hint').textContent = 'Select photos, videos or documents'
+  $('#hint').textContent = 'From your gallery or device storage'
+  $('#choose').setAttribute('aria-haspopup','dialog')
 }
 const fmt = code => code.slice(0,3)+' '+code.slice(3)
 let toastTimer
@@ -60,7 +62,8 @@ function dialog(title, content, actions=[], cancel, wide=false) {
 $('#help').onclick = () => dialog('How it works',[
   '1. Open Dropway on both devices. Keep both pages open and your screens awake.',
   '2. Scan the QR code with your phone camera or enter the other device’s code. Check the requesting code before accepting.',
-  '3. Choose files, paste screenshots, or send text. Tap a transfer to preview supported media or copy text.',
+  offerGallery ? '3. Tap Choose files, then Gallery for photos and screenshots, Videos for clips, or Browse files for storage. If your browser only shows folders, try Chrome on Android or Safari on iPhone.' :
+    '3. Choose files, paste screenshots, or send text. Tap a transfer to preview supported media or copy text.',
   '4. To save incoming photos and documents automatically, choose a folder in Chrome or Edge on your PC before sending. Other browsers can use Download.',
   'History lasts until you reload or close this tab. Saved files stay on your device. If pairing fails, try the same Wi-Fi.'
 ],[['Got it']])
@@ -269,8 +272,33 @@ function addFiles(files) {
   queue(Array.from(files,blob=>({blob,name:blob.name,size:blob.size,sent:true})))
 }
 const picker=$('#picker')
-picker.onchange=()=>{addFiles(picker.files);picker.value=''}
-$('#drop').onclick=()=>picker.click()
+const photos=$('#photos')
+const videos=$('#videos')
+for (const input of [picker,photos,videos]) {
+  input.onchange=()=>{
+    addFiles(input.files)
+    input.value=''
+  }
+}
+function sourceButton(input,icon,title,description) {
+  const button=node('button',null,'source')
+  const label=node('span',title)
+  label.append(node('small',description))
+  button.append(createElement(icon),label,createElement(ChevronRight))
+  button.onclick=()=>{
+    dismiss()
+    input.click()
+  }
+  return button
+}
+$('#drop').onclick=()=>{
+  if (!offerGallery) return picker.click()
+  dialog('Choose files',[
+    sourceButton(photos,Images,'Gallery','Photos and screenshots'),
+    sourceButton(videos,Film,'Videos','Clips and screen recordings'),
+    sourceButton(picker,FolderOpen,'Browse files',device==='Android'?'Device storage or SD card':'Documents and other files')
+  ])
+}
 document.addEventListener('dragover', e=>{e.preventDefault();$('#drop').classList.add('drag')})
 document.addEventListener('dragleave', e=>{if(!e.relatedTarget)$('#drop').classList.remove('drag')})
 document.addEventListener('drop',e=>{

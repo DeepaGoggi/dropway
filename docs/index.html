@@ -8,8 +8,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' wss://0.peerjs.com https://0.peerjs.com; img-src 'self' data: blob:; media-src 'self' blob:; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self'">
 <title>Dropway • Share files and text</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css?v=gallery1">
+<script src="app.js?v=gallery1" defer></script>
 </head>
 <body>
 <header><div class="wrap row">
@@ -44,6 +44,8 @@
       <div class="tabs row"><button id="files" aria-pressed="true"><i data-i="Files"></i>Files</button><button id="text" aria-pressed="false"><i data-i="Type"></i>Text</button></div>
     </div>
     <input type="file" multiple id="picker" hidden>
+    <input type="file" multiple id="photos" accept="image/*" hidden>
+    <input type="file" multiple id="videos" accept="video/*" hidden>
     <div id="drop">
       <img src="folder.svg" alt="" width="136" height="100">
       <h3 id="drop-title">Drag &amp; drop files here</h3>

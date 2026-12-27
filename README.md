@@ -5,7 +5,8 @@
 1. Open **Show QR code** on one device and scan with the other device's camera. Alternatively, enter the six digits displayed on the other device.
 2. Check that the requesting code matches the screen you expect, then click **Accept**. Only pair with trusted devices.
 3. For hands-free receipt on a PC, use **Choose folder** in desktop Chrome or Edge and grant access to a dedicated transfer folder. Do this before sending. The folder selection lasts for this tab session.
-4. Choose multiple files, drag files in, paste a screenshot, or use **Text**. Keep both screens awake and both tabs open until the transfers finish. Use the transfer list to preview supported files, copy text or download items.
+4. On a phone, tap **Choose files**. Select **Gallery** for photos and screenshots, **Videos** for clips, or **Browse files** for device storage and SD cards. The phone and browser control the next screen. If you only see storage folders, try opening Dropway in Chrome on Android or Safari on iPhone.
+5. Choose multiple files, drag files in, paste a screenshot, or use **Text**. Keep both screens awake and both tabs open until the transfers finish. Use the transfer list to preview supported files, copy text or download items.
 
 ## How it works
 
